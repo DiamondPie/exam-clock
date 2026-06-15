@@ -9,7 +9,7 @@ const cfg = {
   timeFormat:  '24',
   showSeconds: false,
   fullscreen:  true,
-  theme:       'dark',
+  theme:       'light',
 };
 
 // ── Persistent config ──────────────────────────────────────────────────────
