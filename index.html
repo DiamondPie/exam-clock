@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Clock</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top bar: branding left, controls right -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="exam-title">Custom Exam</div>
+      <div class="idle-info" id="idleInfo"></div>
+      <div class="exam-phase-name" id="headerPhase"></div>
+    </div>
+    <div class="top-bar-right">
+      <button class="btn top-btn" id="pauseBtn" onclick="handlePause()">Pause</button>
+      <button class="btn top-btn" id="resetBtn" onclick="handleReset()">Reset</button>
+    </div>
+  </div>
+
+  <!-- Analog Clock -->
+  <div class="clock-container">
+    <svg id="clockSvg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="faceDark" cx="50%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#1c1a2e"/>
+          <stop offset="100%" stop-color="#08080f"/>
+        </radialGradient>
+        <radialGradient id="faceLight" cx="50%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#fafafa"/>
+          <stop offset="100%" stop-color="#e8e8ef"/>
+        </radialGradient>
+      </defs>
+      <circle class="clock-face" cx="110" cy="110" r="106" fill="url(#faceDark)"/>
+      <circle class="clock-ring" cx="110" cy="110" r="106" fill="none" stroke-width="1.5"/>
+      <g id="clockTicks"></g>
+      <g id="clockLabels"></g>
+      <line id="hourHand"   x1="110" y1="122" x2="110" y2="62"  stroke-width="5"   stroke-linecap="round"/>
+      <line id="minuteHand" x1="110" y1="118" x2="110" y2="44"  stroke-width="3.5" stroke-linecap="round"/>
+      <line id="secondHand" x1="110" y1="128" x2="110" y2="36"  stroke-width="1.5" stroke-linecap="round"/>
+      <circle class="clock-center-big"   cx="110" cy="110" r="5"/>
+      <circle class="clock-center-small" cx="110" cy="110" r="2.5"/>
+    </svg>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-section" id="progressSection">
+    <div class="progress-ticks-row" id="progressTicks"></div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="status-section">
+    <div class="phase-label" id="phaseLabel"><span id="phaseText">&nbsp;</span><span class="phase-timer" id="phaseTimer"></span></div>
+    <div class="leave-label" id="leaveLabel">&nbsp;</div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <!-- Buttons (hidden during exam) -->
+  <div class="button-row" id="buttonRow">
+    <button class="btn primary" id="startBtn" onclick="handleStart()">Start Exam</button>
+    <button class="btn" id="configBtn" onclick="openConfig()">Config</button>
+  </div>
+
+  <!-- Config Modal -->
+  <div class="modal-overlay" id="configModal" onclick="onOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-title">Configuration</div>
+
+      <div class="config-item">
+        <label for="cfgAutoTrigger">Auto-start at scheduled time</label>
+        <input type="checkbox" id="cfgAutoTrigger">
+      </div>
+      <div class="config-item">
+        <label for="cfgStartTime">Exam start time</label>
+        <input type="time" id="cfgStartTime" value="09:00">
+      </div>
+
+      <div class="config-divider"></div>
+
+      <div class="config-item">
+        <label for="cfgReadingMins">Reading time (minutes)</label>
+        <input type="number" id="cfgReadingMins" value="10" min="0" max="120">
+      </div>
+      <div class="config-item">
+        <label for="cfgWritingMins">Writing time (minutes)</label>
+        <input type="number" id="cfgWritingMins" value="120" min="1" max="600">
+      </div>
+      <div class="config-item">
+        <label for="cfgNoLeaveMins">No-leave window at start &amp; end of writing (minutes)</label>
+        <input type="number" id="cfgNoLeaveMins" value="15" min="0" max="120">
+      </div>
+      <div class="config-item">
+        <label for="cfgWarningMins">Writing time warning (minutes before end)</label>
+        <input type="number" id="cfgWarningMins" value="5" min="0" max="60">
+      </div>
+
+      <div class="config-divider"></div>
+
+      <div class="config-item">
+        <label for="cfgTheme">Theme</label>
+        <select id="cfgTheme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+      <div class="config-item">
+        <label for="cfgTimeFormat">Time format</label>
+        <select id="cfgTimeFormat">
+          <option value="24">24-hour</option>
+          <option value="12">12-hour</option>
+        </select>
+      </div>
+      <div class="config-item">
+        <label for="cfgShowSeconds">Show seconds in time labels</label>
+        <input type="checkbox" id="cfgShowSeconds">
+      </div>
+      <div class="config-item">
+        <label for="cfgFullscreen">Enter fullscreen when exam starts</label>
+        <input type="checkbox" id="cfgFullscreen" checked>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" onclick="closeConfig()">Cancel</button>
+        <button class="btn primary" onclick="saveConfig()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
