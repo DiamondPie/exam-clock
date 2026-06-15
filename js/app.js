@@ -68,7 +68,7 @@ function renderIdleInfo() {
   const repoUrl = GITHUB_REPO ? `https://github.com/${GITHUB_REPO}` : '#';
   container.innerHTML =
     `Exam clock by DiamondPie. Last updated at <span id="lastUpdated">${dateStr}</span>.<br>` +
-    `The UI is designed after UoA's <a href="https://teachwell.auckland.ac.nz/announcements/november-2024-technology-updates/" target="_blank" rel="noopener">Exam Clock App</a>. ` +
+    `The UI is designed after UoA's <a href="https://teachwell.auckland.ac.nz/announcements/november-2024-technology-updates/#exam-clock" target="_blank" rel="noopener">Exam Clock App</a>. ` +
     `Open sourced at <a href="${repoUrl}" target="_blank" rel="noopener">Github ${_GH_ICON}</a>.<br>` +
     `This is NOT UoA's official exam clock app.`;
 }
