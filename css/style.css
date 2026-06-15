@@ -107,11 +107,11 @@ body {
 }
 
 .idle-info {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--text-secondary);
   line-height: 1.65;
   margin-top: 0.2rem;
-  max-width: 400px;
+  max-width: 500px;
 }
 
 .idle-info a {
