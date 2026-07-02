@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exam Clock</title>
+  <script>
+    const pathname = window.location.pathname;
+    if (pathname !== '/' && !pathname.endsWith('/') && !pathname.split('/').pop().includes('.')) {
+        window.location.replace(window.location.origin + pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
